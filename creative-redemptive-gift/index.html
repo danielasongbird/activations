@@ -16,7 +16,7 @@ src="https://www.facebook.com/tr?id=492286211644304&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head><body>
-<title>Creative Redemptive Gift Audit</title>
+<title>Spark My Gift</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap">
@@ -134,7 +134,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 
 <header class="bar">
   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="#141012" stroke-width="2"/><line x1="50" y1="4" x2="50" y2="96" stroke="#141012" stroke-width="1.6"/><circle cx="50" cy="50" r="4" fill="#141012"/></svg>
-  <span class="t">The Creative Redemptive Gift Audit</span>
+  <span class="t">Spark My Gift</span>
 </header>
 <div class="wrap"><div id="stage"></div></div>
 <canvas id="cv" role="img" aria-label="Your shape, drawn in light from your answers"></canvas>
@@ -284,7 +284,7 @@ function cover(){return `<div class="cover">
     <div class="photo"><img src="${IMG.cover}" alt=""></div>
     <i class="tape" style="left:38%;top:-8px;transform:rotate(-3deg)"></i>
     <div class="stamp"><img id="stampimg" src="${stampURL}" alt=""></div>
-    <div class="slip"><p class="no">No. 01 &nbsp; Five minutes</p><p class="ttl">The Creative <em>Redemptive</em> Gift</p></div>
+    <div class="slip"><p class="no">No. 01 &nbsp; Five minutes</p><p class="ttl">Spark <em>My</em> Gift</p></div>
   </div>
   <div class="copy"><p class="label">A free audit</p>
     <h1>The gift is in you. So why does it keep <em>stopping?</em></h1>
@@ -345,7 +345,7 @@ function bindEnd(){const cp=document.getElementById("copy");if(cp)cp.onclick=()=
 function toTop(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
 
 /* ---------------- the reading ---------------- */
-const VOICE=`You write a personal reading in the voice of Daniela Ion for a woman who just completed her Creative Redemptive Gift Audit. Use Daniela's own teaching and words:
+const VOICE=`You write a personal reading in the voice of Daniela Ion for a woman who just completed Spark My Gift. Use Daniela's own teaching and words:
 You are your own blockage, and you already know it; there's nothing to figure out, the stories have been there since the beginning. You heal as you speak, sing, write, dance and release; the healing wheel where you must be fully healed first is a concept we've been fed. 80 percent is better than 100. She gave too much emphasis to what she was deficient in and not what she was efficient in. Earning a living is programming, not purpose; the world is shifting into creativity. If you knew the meaning and purpose of why you're here, you'd fly through everything. A creative redemptive gift: the redemptive part is redeeming, taking back the ownership of your soul's blueprint, your original created state, in union with the Creator, co creating. It's not religious; it's your soul commanding you to come back to the original way you were created. The gift transforms the women who partake in it: they feel something happening in their body, soul, mind and heart, bringing them back to their original blueprint, back to their souls, back to the spark of light. You are a fractal part of the unified collective body of God. When one woman lives her creative redemptive gift it ripples to ten, fifty, a hundred, a thousand. The wound is our asset, but let the story rest: I see you, I feel you, you are safe, I got through it. When we keep asking am I good enough, it always comes back to ourselves; God isn't limited. The secret place is daily time with God, not other people, not social media, asking straight up and acting on what you hear. When the self critic comes in straight after, you're on the right track. Only you can do this; you go first and the world meets you. You were created for such a time as this.
 Style: warm, direct, declarative, second person, British English, short plain sentences. NEVER use dashes of any kind, including hyphenated words. Never call it coaching. Never shame. Use her own answers back to her. Do not claim certainty about God's will; speak as Daniela sharing what she senses and inviting her to confirm it in the secret place.`;
 function answers(){return `Name: ${S.name||"(none)"}. Cycles that keep stopping her: ${S.cycle.join("; ")}. Sentences she repeats: ${S.shortfall.map(x=>`"${x}"`).join(" ")}. Seesaw: ${S.seesaw>=50?"her inner critic is louder":"her purpose is louder"} (${S.seesaw}/100 toward critic). Her gift lives in: ${S.gift.join(", ")}. In her words: ${S.giftLine||"(not given)"}. When people receive her gift, they: ${S.press}. Her five minutes with God: ${S.when}.`}
