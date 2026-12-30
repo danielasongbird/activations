@@ -500,7 +500,9 @@ function tidy(text){
   if(!/^from my/i.test(lines[0]||""))lines.unshift(`From my ${area}, I declare:`);
   lines.push(CLOSE);return lines;
 }
-function render(lines){currentLines=lines;$("para").textContent=lines.join("\n");drawCard()}
+/* God always has a capital G, in the decree and on the card. Only that one word: never goddess, godly or gods */
+const godCap=s=>s.replace(/(^|[^\w-])god(?!\w)/g,"$1God");
+function render(lines){lines=lines.map(godCap);currentLines=lines;$("para").textContent=lines.join("\n");drawCard()}
 function decreePrompt(){
   const area=AREAS[areaKey()].name.toLowerCase(),qs=questions;
   const qa=qs.map((q,k)=>`${k+1}. ${q.text}\nHer answer: "${q.stem} ${answers[k]}"`).join("\n\n");
@@ -527,7 +529,7 @@ async function writeDecree(){
   $("para").textContent="Listening to your words and writing your decree...";$("writing").hidden=false;
   if(writing)writing.abort();writing=new AbortController();
   try{
-    const r=await sample(decreePrompt(),{signal:writing.signal,cache:false,onText:({text})=>{if(text)$("para").textContent=noDashes(text)}});
+    const r=await sample(decreePrompt(),{signal:writing.signal,cache:false,onText:({text})=>{if(text)$("para").textContent=godCap(noDashes(text))}});
     aiLines=tidy(r.text||"");if(aiLines.length<4)throw new Error("short");
     showingAI=true;render(aiLines);$("toggle").hidden=false;$("toggle").textContent="Show it in my exact words";
   }catch(e){aiLines=null;render(stitched)}
